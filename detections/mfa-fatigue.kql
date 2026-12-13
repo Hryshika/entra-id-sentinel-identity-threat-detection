@@ -1,0 +1,8 @@
+SigninLogs
+| where TimeGenerated > ago(1h)
+| where ResultType == "500121"
+| summarize MFADenials = count(),
+            FirstSeen = min(TimeGenerated),
+            LastSeen = max(TimeGenerated)
+    by UserPrincipalName, IPAddress
+| where MFADenials >= 5
